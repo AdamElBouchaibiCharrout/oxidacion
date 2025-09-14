@@ -3,14 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz de Estados de Oxidación</title>
+    <title>Quiz de Tabla Periódica y Estados de Oxidación</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -20,17 +19,15 @@
             align-items: center;
             padding: 20px;
         }
-
         .container {
             background: rgba(255, 255, 255, 0.95);
             border-radius: 20px;
             padding: 30px;
-            max-width: 800px;
+            max-width: 900px;
             width: 100%;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             backdrop-filter: blur(10px);
         }
-
         h1 {
             text-align: center;
             color: #764ba2;
@@ -38,14 +35,12 @@
             font-size: 2.5em;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
         }
-
         .menu {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 15px;
             margin-bottom: 30px;
         }
-
         .btn {
             padding: 15px 20px;
             border: none;
@@ -59,38 +54,33 @@
             text-transform: uppercase;
             letter-spacing: 1px;
         }
-
         .btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 20px rgba(118, 75, 162, 0.3);
         }
-
         .btn:active {
             transform: translateY(0);
         }
-
         .btn.secondary {
             background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
         }
-
         .btn.success {
             background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
         }
-
+        .btn.warning {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
         .quiz-container {
             display: none;
             animation: fadeIn 0.5s ease;
         }
-
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
         .quiz-container.active {
             display: block;
         }
-
         .question {
             background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
             padding: 25px;
@@ -98,13 +88,11 @@
             margin-bottom: 20px;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
-
         .question h2 {
             color: #374151;
             margin-bottom: 20px;
             font-size: 1.8em;
         }
-
         .element-display {
             font-size: 3em;
             color: #764ba2;
@@ -113,8 +101,7 @@
             font-weight: bold;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
         }
-
-        input[type="text"] {
+        input[type="text"], textarea {
             width: 100%;
             padding: 15px;
             border: 2px solid #e5e7eb;
@@ -122,20 +109,22 @@
             font-size: 18px;
             transition: all 0.3s ease;
             margin-bottom: 15px;
+            font-family: inherit;
+            resize: vertical;
         }
-
-        input[type="text"]:focus {
+        input[type="text"]:focus, textarea:focus {
             outline: none;
             border-color: #764ba2;
             box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
         }
-
+        textarea {
+            min-height: 80px;
+        }
         .controls {
             display: flex;
             gap: 15px;
             flex-wrap: wrap;
         }
-
         .result {
             padding: 20px;
             border-radius: 10px;
@@ -144,29 +133,24 @@
             font-size: 1.2em;
             animation: slideIn 0.3s ease;
         }
-
         @keyframes slideIn {
             from { transform: translateX(-20px); opacity: 0; }
             to { transform: translateX(0); opacity: 1; }
         }
-
         .result.correct {
             background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
             color: #064e3b;
         }
-
         .result.incorrect {
             background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
             color: #7c2d12;
         }
-
         .stats {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             gap: 15px;
             margin-top: 20px;
         }
-
         .stat-card {
             background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
             padding: 15px;
@@ -174,7 +158,6 @@
             text-align: center;
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
         }
-
         .stat-card h3 {
             color: #6b7280;
             font-size: 0.9em;
@@ -182,20 +165,17 @@
             text-transform: uppercase;
             letter-spacing: 1px;
         }
-
         .stat-card p {
             color: #764ba2;
             font-size: 2em;
             font-weight: bold;
         }
-
         .help-text {
             color: #6b7280;
             font-size: 0.9em;
             margin-top: 10px;
             font-style: italic;
         }
-
         select {
             width: 100%;
             padding: 15px;
@@ -207,13 +187,11 @@
             background: white;
             cursor: pointer;
         }
-
         select:focus {
             outline: none;
             border-color: #764ba2;
             box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
         }
-
         .progress-bar {
             width: 100%;
             height: 10px;
@@ -222,25 +200,66 @@
             overflow: hidden;
             margin: 20px 0;
         }
-
         .progress-fill {
             height: 100%;
             background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
             transition: width 0.3s ease;
         }
+        .element-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .element-item {
+            padding: 10px;
+            background: #f3f4f6;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: #374151;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .element-item:hover {
+            background: #e5e7eb;
+            transform: translateY(-2px);
+        }
+        .group-info {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #764ba2;
+        }
+        .waiting-input {
+            border: 3px solid #fbbf24;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { border-color: #fbbf24; }
+            50% { border-color: #f59e0b; }
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>📚 Quiz de Estados de Oxidación</h1>
+        <h1>🧪 Quiz de Tabla Periódica</h1>
         
         <div id="menu" class="menu">
-            <button class="btn" onclick="startMode('sequential')">Modo Secuencial</button>
-            <button class="btn secondary" onclick="startMode('random')">Grupos Aleatorios</button>
-            <button class="btn success" onclick="startMode('elements')">Solo Elementos</button>
-            <button class="btn" onclick="startMode('identify')">Identificar Grupo</button>
+            <button class="btn" onclick="startMode('groups')">Quiz por Grupos (1-17)</button>
+            <button class="btn secondary" onclick="startMode('oxidation')">Estados de Oxidación</button>
+            <button class="btn success" onclick="startMode('mixed')">Modo Mixto</button>
+            <button class="btn warning" onclick="startMode('practice')">Práctica Libre</button>
+            <div style="grid-column: span 2; text-align: center; margin: 20px 0;">
+                <label style="display: inline-flex; align-items: center; gap: 10px; font-size: 16px; color: #374151; font-weight: bold;">
+                    <input type="checkbox" id="excludeTransition" style="width: 20px; height: 20px; accent-color: #764ba2;">
+                    Excluir Metales de Transición (Grupos 3-12)
+                </label>
+                <p style="font-size: 12px; color: #6b7280; margin-top: 5px;">Solo incluirá grupos 1, 2, 13-17</p>
+            </div>
         </div>
-
+        
         <div id="quiz" class="quiz-container">
             <div class="progress-bar">
                 <div id="progressFill" class="progress-fill" style="width: 0%"></div>
@@ -249,21 +268,25 @@
             <div class="question">
                 <h2 id="questionText">Pregunta</h2>
                 <div id="elementDisplay" class="element-display"></div>
-                <input type="text" id="answer" placeholder="Escribe los estados de oxidación (ej: +1, +2, +3)">
-                <select id="groupSelect" style="display:none;">
+                <div id="groupInfo" class="group-info" style="display: none;"></div>
+                
+                <textarea id="answer" placeholder="Escribe tu respuesta aquí..." style="display: none;"></textarea>
+                <select id="groupSelect" style="display: none;">
                     <option value="">Selecciona un grupo...</option>
                 </select>
-                <p class="help-text">Separa los estados con comas. Usa + o - según corresponda.</p>
+                <div id="elementList" class="element-list" style="display: none;"></div>
+                <p id="helpText" class="help-text"></p>
             </div>
-
+            
             <div class="controls">
                 <button class="btn success" onclick="checkAnswer()">Verificar</button>
                 <button class="btn" onclick="nextQuestion()">Siguiente</button>
-                <button class="btn secondary" onclick="showMenu()">Menú Principal</button>
+                <button class="btn secondary" onclick="showHint()" id="hintBtn" style="display: none;">Pista</button>
+                <button class="btn warning" onclick="showMenu()">Menú Principal</button>
             </div>
-
+            
             <div id="result"></div>
-
+            
             <div class="stats">
                 <div class="stat-card">
                     <h3>Correctas</h3>
@@ -277,105 +300,274 @@
                     <h3>Progreso</h3>
                     <p id="progress">0/0</p>
                 </div>
+                <div class="stat-card">
+                    <h3>Racha</h3>
+                    <p id="streak">0</p>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
-        const data = {
+        // Datos completos de la tabla periódica
+        const periodicData = {
             'G1': {
-                'Li': [],
-                'Na': [],
-                'K': ['+1'],
-                'Rb': [],
-                'Cs': [],
-                'Fr': []
+                name: 'Metales Alcalinos',
+                elements: ['H', 'Li', 'Na', 'K', 'Rb', 'Cs', 'Fr'],
+                oxidationStates: {
+                    'H': ['+1', '-1'],
+                    'Li': ['+1'],
+                    'Na': ['+1'],
+                    'K': ['+1'],
+                    'Rb': ['+1'],
+                    'Cs': ['+1'],
+                    'Fr': ['+1']
+                }
             },
             'G2': {
-                'Be': [],
-                'Mg': [],
-                'Ca': ['+2'],
-                'Sr': [],
-                'Ba': [],
-                'Ra': []
+                name: 'Metales Alcalinotérreos',
+                elements: ['Be', 'Mg', 'Ca', 'Sr', 'Ba', 'Ra'],
+                oxidationStates: {
+                    'Be': ['+2'],
+                    'Mg': ['+2'],
+                    'Ca': ['+2'],
+                    'Sr': ['+2'],
+                    'Ba': ['+2'],
+                    'Ra': ['+2']
+                }
+            },
+            'G3': {
+                name: 'Familia del Escandio',
+                elements: ['Sc', 'Y', 'La', 'Ac'],
+                oxidationStates: {
+                    'Sc': ['+3'],
+                    'Y': ['+3'],
+                    'La': ['+3'],
+                    'Ac': ['+3']
+                }
+            },
+            'G4': {
+                name: 'Familia del Titanio',
+                elements: ['Ti', 'Zr', 'Hf', 'Rf'],
+                oxidationStates: {
+                    'Ti': ['+2', '+3', '+4'],
+                    'Zr': ['+4'],
+                    'Hf': ['+4'],
+                    'Rf': ['+4']
+                }
+            },
+            'G5': {
+                name: 'Familia del Vanadio',
+                elements: ['V', 'Nb', 'Ta', 'Db'],
+                oxidationStates: {
+                    'V': ['+2', '+3', '+4', '+5'],
+                    'Nb': ['+3', '+5'],
+                    'Ta': ['+5'],
+                    'Db': ['+5']
+                }
+            },
+            'G6': {
+                name: 'Familia del Cromo',
+                elements: ['Cr', 'Mo', 'W', 'Sg'],
+                oxidationStates: {
+                    'Cr': ['+2', '+3', '+6'],
+                    'Mo': ['+6'],
+                    'W': ['+6'],
+                    'Sg': ['+6']
+                }
+            },
+            'G7': {
+                name: 'Familia del Manganeso',
+                elements: ['Mn', 'Tc', 'Re', 'Bh'],
+                oxidationStates: {
+                    'Mn': ['+2', '+4', '+7'],
+                    'Tc': ['+7'],
+                    'Re': ['+7'],
+                    'Bh': ['+7']
+                }
+            },
+            'G8': {
+                name: 'Familia del Hierro',
+                elements: ['Fe', 'Ru', 'Os', 'Hs'],
+                oxidationStates: {
+                    'Fe': ['+2', '+3'],
+                    'Ru': ['+3', '+4'],
+                    'Os': ['+4'],
+                    'Hs': ['+4']
+                }
+            },
+            'G9': {
+                name: 'Familia del Cobalto',
+                elements: ['Co', 'Rh', 'Ir', 'Mt'],
+                oxidationStates: {
+                    'Co': ['+2', '+3'],
+                    'Rh': ['+3'],
+                    'Ir': ['+3', '+4'],
+                    'Mt': ['+3']
+                }
+            },
+            'G10': {
+                name: 'Familia del Níquel',
+                elements: ['Ni', 'Pd', 'Pt', 'Ds'],
+                oxidationStates: {
+                    'Ni': ['+2'],
+                    'Pd': ['+2', '+4'],
+                    'Pt': ['+2', '+4'],
+                    'Ds': ['+2']
+                }
+            },
+            'G11': {
+                name: 'Familia del Cobre',
+                elements: ['Cu', 'Ag', 'Au', 'Rg'],
+                oxidationStates: {
+                    'Cu': ['+1', '+2'],
+                    'Ag': ['+1'],
+                    'Au': ['+1', '+3'],
+                    'Rg': ['+1']
+                }
+            },
+            'G12': {
+                name: 'Familia del Zinc',
+                elements: ['Zn', 'Cd', 'Hg', 'Cn'],
+                oxidationStates: {
+                    'Zn': ['+2'],
+                    'Cd': ['+2'],
+                    'Hg': ['+1', '+2'],
+                    'Cn': ['+2']
+                }
             },
             'G13': {
-                'B': [],
-                'Al': [],
-                'Ga': ['+3'],
-                'In': [],
-                'Tl': ['+1', '+3']
+                name: 'Familia del Boro',
+                elements: ['B', 'Al', 'Ga', 'In', 'Tl', 'Nh'],
+                oxidationStates: {
+                    'B': ['+3'],
+                    'Al': ['+3'],
+                    'Ga': ['+3'],
+                    'In': ['+1', '+3'],
+                    'Tl': ['+1', '+3'],
+                    'Nh': ['+3']
+                }
             },
             'G14': {
-                'C': ['+4', '-4', '+2', '-1'],
-                'Si': ['+4', '-4'],
-                'Ge': [],
-                'Sn': ['+2', '+4'],
-                'Pb': []
+                name: 'Familia del Carbono',
+                elements: ['C', 'Si', 'Ge', 'Sn', 'Pb', 'Fl'],
+                oxidationStates: {
+                    'C': ['+2', '+4', '-4'],
+                    'Si': ['+4', '-4'],
+                    'Ge': ['+2', '+4'],
+                    'Sn': ['+2', '+4'],
+                    'Pb': ['+2', '+4'],
+                    'Fl': ['+2', '+4']
+                }
             },
             'G15': {
-                'N': ['-3', '-1', '+1', '+2', '+3', '+4', '+5'],
-                'P': [],
-                'As': ['-3', '+3', '+5'],
-                'Sb': [],
-                'Bi': []
+                name: 'Familia del Nitrógeno',
+                elements: ['N', 'P', 'As', 'Sb', 'Bi', 'Mc'],
+                oxidationStates: {
+                    'N': ['-3', '+3', '+5'],
+                    'P': ['-3', '+3', '+5'],
+                    'As': ['-3', '+3', '+5'],
+                    'Sb': ['+3', '+5'],
+                    'Bi': ['+3', '+5'],
+                    'Mc': ['+3', '+5']
+                }
             },
             'G16': {
-                'O': ['-2', '-1 en los peróxidos'],
-                'S': [],
-                'Se': ['-2', '+4', '+6'],
-                'Te': []
+                name: 'Familia del Oxígeno (Calcógenos)',
+                elements: ['O', 'S', 'Se', 'Te', 'Po', 'Lv'],
+                oxidationStates: {
+                    'O': ['-2'],
+                    'S': ['-2', '+4', '+6'],
+                    'Se': ['-2', '+4', '+6'],
+                    'Te': ['-2', '+4', '+6'],
+                    'Po': ['+4'],
+                    'Lv': ['+4']
+                }
             },
             'G17': {
-                'F': ['-1'],
-                'Cl': [],
-                'Br': ['-1', '+1', '+3', '+5', '+7'],
-                'I': []
+                name: 'Halógenos',
+                elements: ['F', 'Cl', 'Br', 'I', 'At', 'Ts'],
+                oxidationStates: {
+                    'F': ['-1'],
+                    'Cl': ['-1', '+1', '+3', '+5', '+7'],
+                    'Br': ['-1', '+1', '+3', '+5', '+7'],
+                    'I': ['-1', '+1', '+3', '+5', '+7'],
+                    'At': ['-1', '+1'],
+                    'Ts': ['-1']
+                }
             }
         };
 
+        // Variables globales
         let currentMode = '';
         let currentGroupIndex = 0;
-        let currentElementIndex = 0;
-        let groups = Object.keys(data);
-        let allElements = [];
+        let currentQuestion = 0;
+        let totalQuestions = 17;
         let correctCount = 0;
         let incorrectCount = 0;
-        let totalQuestions = 0;
-        let currentElement = null;
-        let currentGroup = null;
+        let currentStreak = 0;
+        let maxStreak = 0;
+        let currentAnswer = null;
+        let hintUsed = false;
+        let excludeTransitionMetals = false;
+        let activeGroups = [];
 
-        // Preparar lista de todos los elementos
-        for (let group in data) {
-            for (let element in data[group]) {
-                if (data[group][element].length > 0) {
-                    allElements.push({element: element, group: group, states: data[group][element]});
-                }
+        // Función para obtener grupos activos
+        function getActiveGroups() {
+            const allGroups = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+            
+            if (excludeTransitionMetals) {
+                return allGroups.filter(g => g <= 2 || g >= 13);
             }
+            
+            return allGroups;
         }
 
-        // Preparar select de grupos
-        const groupSelect = document.getElementById('groupSelect');
-        groups.forEach(group => {
-            const option = document.createElement('option');
-            option.value = group;
-            option.textContent = group;
-            groupSelect.appendChild(option);
-        });
+        // Función para comparar arrays
+        function arraysEqual(a, b) {
+            if (a.length !== b.length) return false;
+            
+            const normalizedA = a.map(item => item.toString().trim()).sort();
+            const normalizedB = b.map(item => item.toString().trim()).sort();
+            
+            for (let i = 0; i < normalizedA.length; i++) {
+                if (normalizedA[i] !== normalizedB[i]) return false;
+            }
+            return true;
+        }
+
+        // Inicializar aplicación
+        function initializeSelects() {
+            const groupSelect = document.getElementById('groupSelect');
+            for (let i = 1; i <= 17; i++) {
+                const option = document.createElement('option');
+                option.value = `G${i}`;
+                option.textContent = `Grupo ${i}`;
+                groupSelect.appendChild(option);
+            }
+            
+            excludeTransitionMetals = false;
+            activeGroups = getActiveGroups();
+        }
 
         function startMode(mode) {
+            excludeTransitionMetals = document.getElementById('excludeTransition').checked;
+            activeGroups = getActiveGroups();
+            
             currentMode = mode;
+            currentQuestion = 0;
             currentGroupIndex = 0;
-            currentElementIndex = 0;
             correctCount = 0;
             incorrectCount = 0;
-            totalQuestions = 0;
+            currentStreak = 0;
             
             document.getElementById('menu').style.display = 'none';
             document.getElementById('quiz').classList.add('active');
             
-            if (mode === 'random') {
-                groups = shuffleArray([...Object.keys(data)]);
+            if (mode === 'groups') {
+                totalQuestions = activeGroups.length;
+            } else {
+                totalQuestions = 50;
             }
             
             nextQuestion();
@@ -384,140 +576,241 @@
         function showMenu() {
             document.getElementById('menu').style.display = 'grid';
             document.getElementById('quiz').classList.remove('active');
+            clearInputs();
         }
 
-        function shuffleArray(array) {
-            for (let i = array.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
-            }
-            return array;
+        function clearInputs() {
+            document.getElementById('answer').value = '';
+            document.getElementById('groupSelect').value = '';
+            document.getElementById('result').innerHTML = '';
+            document.getElementById('elementList').innerHTML = '';
+            hideAllInputs();
+        }
+
+        function hideAllInputs() {
+            document.getElementById('answer').style.display = 'none';
+            document.getElementById('groupSelect').style.display = 'none';
+            document.getElementById('elementList').style.display = 'none';
+            document.getElementById('groupInfo').style.display = 'none';
+            document.getElementById('hintBtn').style.display = 'none';
         }
 
         function nextQuestion() {
-            document.getElementById('result').innerHTML = '';
-            document.getElementById('answer').value = '';
-            document.getElementById('groupSelect').value = '';
+            clearInputs();
+            hintUsed = false;
             
-            if (currentMode === 'sequential' || currentMode === 'random') {
-                if (currentGroupIndex >= groups.length) {
+            if (currentMode === 'groups') {
+                if (currentGroupIndex >= activeGroups.length) {
                     showFinalResults();
                     return;
                 }
+                askGroupElements();
                 
-                const group = groups[currentGroupIndex];
-                const elements = Object.keys(data[group]).filter(e => data[group][e].length > 0);
+            } else if (currentMode === 'oxidation') {
+                askOxidationStates();
                 
-                if (currentElementIndex >= elements.length) {
-                    currentGroupIndex++;
-                    currentElementIndex = 0;
-                    nextQuestion();
-                    return;
+            } else if (currentMode === 'mixed') {
+                const randomMode = Math.random() < 0.5 ? 'group' : 'oxidation';
+                if (randomMode === 'group') {
+                    askGroupElements();
+                } else {
+                    askOxidationStates();
                 }
                 
-                currentElement = elements[currentElementIndex];
-                currentGroup = group;
-                document.getElementById('questionText').textContent = `Grupo: ${group}`;
-                document.getElementById('elementDisplay').textContent = currentElement;
-                document.getElementById('answer').style.display = 'block';
-                document.getElementById('groupSelect').style.display = 'none';
-                
-            } else if (currentMode === 'elements') {
-                const randomElement = allElements[Math.floor(Math.random() * allElements.length)];
-                currentElement = randomElement.element;
-                currentGroup = randomElement.group;
-                document.getElementById('questionText').textContent = 'Estados de oxidación de:';
-                document.getElementById('elementDisplay').textContent = currentElement;
-                document.getElementById('answer').style.display = 'block';
-                document.getElementById('groupSelect').style.display = 'none';
-                
-            } else if (currentMode === 'identify') {
-                const randomElement = allElements[Math.floor(Math.random() * allElements.length)];
-                currentElement = randomElement.element;
-                currentGroup = randomElement.group;
-                document.getElementById('questionText').textContent = '¿A qué grupo pertenece?';
-                document.getElementById('elementDisplay').textContent = currentElement;
-                document.getElementById('answer').style.display = 'none';
-                document.getElementById('groupSelect').style.display = 'block';
+            } else if (currentMode === 'practice') {
+                showPracticeMenu();
             }
             
             updateProgress();
         }
 
-        function checkAnswer() {
-            const resultDiv = document.getElementById('result');
+        function askGroupElements() {
+            const actualGroupNumber = activeGroups[currentGroupIndex];
+            const groupKey = `G${actualGroupNumber}`;
+            const groupData = periodicData[groupKey];
             
-            if (currentMode === 'identify') {
-                const selectedGroup = document.getElementById('groupSelect').value;
-                if (selectedGroup === currentGroup) {
+            document.getElementById('questionText').textContent = `¿Qué elementos están en el Grupo ${actualGroupNumber}?`;
+            document.getElementById('elementDisplay').textContent = groupData.name;
+            document.getElementById('answer').style.display = 'block';
+            document.getElementById('answer').className = 'waiting-input';
+            document.getElementById('hintBtn').style.display = 'inline-block';
+            document.getElementById('helpText').textContent = 'Escribe los símbolos de los elementos separados por comas (ej: H, Li, Na)';
+            
+            currentAnswer = {
+                type: 'elements',
+                correct: groupData.elements,
+                group: actualGroupNumber
+            };
+        }
+
+        function askOxidationStates() {
+            const availableGroups = Object.keys(periodicData).filter(groupKey => {
+                const groupNumber = parseInt(groupKey.substring(1));
+                return activeGroups.includes(groupNumber);
+            });
+            
+            const randomGroup = availableGroups[Math.floor(Math.random() * availableGroups.length)];
+            const groupData = periodicData[randomGroup];
+            const elementsWithStates = groupData.elements.filter(el => groupData.oxidationStates[el]);
+            const randomElement = elementsWithStates[Math.floor(Math.random() * elementsWithStates.length)];
+            
+            document.getElementById('questionText').textContent = 'Estados de oxidación de:';
+            document.getElementById('elementDisplay').textContent = randomElement;
+            document.getElementById('answer').style.display = 'block';
+            document.getElementById('answer').className = 'waiting-input';
+            document.getElementById('hintBtn').style.display = 'inline-block';
+            document.getElementById('helpText').textContent = 'Escribe los estados de oxidación separados por comas (ej: +1, +2, +3)';
+            
+            currentAnswer = {
+                type: 'oxidation',
+                correct: groupData.oxidationStates[randomElement],
+                element: randomElement,
+                group: randomGroup
+            };
+        }
+
+        function showPracticeMenu() {
+            document.getElementById('questionText').textContent = 'Práctica Libre - Selecciona un grupo:';
+            document.getElementById('elementDisplay').textContent = '';
+            document.getElementById('groupSelect').style.display = 'block';
+            document.getElementById('helpText').textContent = 'Selecciona un grupo para ver sus elementos y practicar';
+            
+            currentAnswer = {
+                type: 'practice'
+            };
+        }
+
+        function checkAnswer() {
+            if (!currentAnswer) return;
+            
+            const resultDiv = document.getElementById('result');
+            let isCorrect = false;
+            
+            if (currentAnswer.type === 'elements') {
+                const userInput = document.getElementById('answer').value.trim();
+                const userElements = userInput.split(',')
+                    .map(s => s.trim())
+                    .filter(s => s.length > 0);
+                const correctElements = currentAnswer.correct;
+                
+                // Verificación simple elemento por elemento
+                let elementsMatch = userElements.length === correctElements.length;
+                if (elementsMatch) {
+                    const userSorted = userElements.slice().sort();
+                    const correctSorted = correctElements.slice().sort();
+                    for (let i = 0; i < userSorted.length; i++) {
+                        if (userSorted[i] !== correctSorted[i]) {
+                            elementsMatch = false;
+                            break;
+                        }
+                    }
+                }
+                
+                if (elementsMatch) {
+                    isCorrect = true;
                     resultDiv.className = 'result correct';
-                    resultDiv.innerHTML = '✅ ¡Correcto! ' + currentElement + ' pertenece al grupo ' + currentGroup;
-                    correctCount++;
+                    resultDiv.innerHTML = `✅ ¡Correcto! El Grupo ${currentAnswer.group} contiene: ${correctElements.join(', ')}`;
                 } else {
                     resultDiv.className = 'result incorrect';
-                    resultDiv.innerHTML = '❌ Incorrecto. ' + currentElement + ' pertenece al grupo ' + currentGroup;
-                    incorrectCount++;
+                    resultDiv.innerHTML = `❌ Incorrecto. El Grupo ${currentAnswer.group} contiene: ${correctElements.join(', ')}<br><small>Tu respuesta: ${userElements.join(', ')}</small>`;
                 }
-            } else {
-                const userAnswer = document.getElementById('answer').value.trim();
-                const correctStates = data[currentGroup][currentElement];
                 
-                const userStates = userAnswer.split(',').map(s => s.trim()).filter(s => s);
-                const normalizedUser = userStates.map(s => s.replace(/\s+/g, ' ').trim()).sort().join(', ');
-                const normalizedCorrect = correctStates.sort().join(', ');
+                currentGroupIndex++;
+                
+            } else if (currentAnswer.type === 'oxidation') {
+                const userInput = document.getElementById('answer').value.trim();
+                const userStates = userInput.split(',')
+                    .map(s => s.trim())
+                    .filter(s => s.length > 0);
+                const correctStates = currentAnswer.correct;
                 
                 if (arraysEqual(userStates, correctStates)) {
+                    isCorrect = true;
                     resultDiv.className = 'result correct';
-                    resultDiv.innerHTML = '✅ ¡Correcto! Los estados de oxidación de ' + currentElement + ' son: ' + normalizedCorrect;
-                    correctCount++;
+                    resultDiv.innerHTML = `✅ ¡Correcto! ${currentAnswer.element} tiene los estados: ${correctStates.join(', ')}`;
                 } else {
                     resultDiv.className = 'result incorrect';
-                    resultDiv.innerHTML = '❌ Incorrecto. Los estados de oxidación de ' + currentElement + ' son: ' + normalizedCorrect;
-                    incorrectCount++;
+                    resultDiv.innerHTML = `❌ Incorrecto. ${currentAnswer.element} tiene los estados: ${correctStates.join(', ')}<br><small>Tu respuesta: ${userStates.join(', ')}</small>`;
+                }
+                
+            } else if (currentAnswer.type === 'practice') {
+                const selectedGroup = document.getElementById('groupSelect').value;
+                if (selectedGroup) {
+                    showGroupInfo(selectedGroup);
+                    return;
                 }
             }
             
-            totalQuestions++;
+            document.getElementById('answer').className = '';
+            
+            if (isCorrect) {
+                correctCount++;
+                currentStreak++;
+                maxStreak = Math.max(maxStreak, currentStreak);
+            } else {
+                incorrectCount++;
+                currentStreak = 0;
+            }
+            
+            currentQuestion++;
             updateStats();
             
-            if (currentMode === 'sequential' || currentMode === 'random') {
-                currentElementIndex++;
+            if (hintUsed) {
+                resultDiv.innerHTML += '<br><small>💡 Se usó una pista</small>';
             }
         }
 
-        function arraysEqual(a, b) {
-            if (a.length !== b.length) return false;
-            const sortedA = a.map(s => s.replace(/\s+/g, ' ').trim()).sort();
-            const sortedB = b.map(s => s.replace(/\s+/g, ' ').trim()).sort();
+        function showGroupInfo(groupKey) {
+            const groupData = periodicData[groupKey];
+            const groupInfo = document.getElementById('groupInfo');
             
-            for (let i = 0; i < sortedA.length; i++) {
-                if (sortedA[i] !== sortedB[i]) return false;
+            groupInfo.style.display = 'block';
+            groupInfo.innerHTML = `
+                <h3>${groupKey} - ${groupData.name}</h3>
+                <p><strong>Elementos:</strong> ${groupData.elements.join(', ')}</p>
+                <div class="element-list">
+                    ${groupData.elements.map(el => {
+                        const states = groupData.oxidationStates[el] || ['N/A'];
+                        return `<div class="element-item" title="Estados: ${states.join(', ')}">${el}</div>`;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function showHint() {
+            if (!currentAnswer || hintUsed) return;
+            
+            hintUsed = true;
+            const resultDiv = document.getElementById('result');
+            
+            if (currentAnswer.type === 'elements') {
+                const hint = `💡 Pista: Este grupo tiene ${currentAnswer.correct.length} elementos. El primero es ${currentAnswer.correct[0]}.`;
+                resultDiv.className = 'result';
+                resultDiv.innerHTML = hint;
+                
+            } else if (currentAnswer.type === 'oxidation') {
+                const hint = `💡 Pista: ${currentAnswer.element} tiene ${currentAnswer.correct.length} estado(s) de oxidación principal(es).`;
+                resultDiv.className = 'result';
+                resultDiv.innerHTML = hint;
             }
-            return true;
+            
+            document.getElementById('hintBtn').style.display = 'none';
         }
 
         function updateStats() {
             document.getElementById('correct').textContent = correctCount;
             document.getElementById('incorrect').textContent = incorrectCount;
+            document.getElementById('streak').textContent = currentStreak;
             updateProgress();
         }
 
         function updateProgress() {
-            let total = 0;
-            let current = 0;
+            let current = currentQuestion;
+            let total = totalQuestions;
             
-            if (currentMode === 'sequential' || currentMode === 'random') {
-                groups.forEach(group => {
-                    total += Object.keys(data[group]).filter(e => data[group][e].length > 0).length;
-                });
-                
-                for (let i = 0; i < currentGroupIndex; i++) {
-                    current += Object.keys(data[groups[i]]).filter(e => data[groups[i]][e].length > 0).length;
-                }
-                current += currentElementIndex;
-            } else {
-                total = allElements.length;
-                current = totalQuestions;
+            if (currentMode === 'groups') {
+                current = currentGroupIndex;
+                total = activeGroups.length;
             }
             
             document.getElementById('progress').textContent = `${current}/${total}`;
@@ -528,20 +821,31 @@
         function showFinalResults() {
             const resultDiv = document.getElementById('result');
             resultDiv.className = 'result correct';
-            const percentage = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
+            const percentage = (correctCount + incorrectCount) > 0 ? Math.round((correctCount / (correctCount + incorrectCount)) * 100) : 0;
             resultDiv.innerHTML = `
                 <h2>🎉 ¡Quiz Completado!</h2>
-                <p>Respuestas correctas: ${correctCount}/${totalQuestions}</p>
-                <p>Porcentaje: ${percentage}%</p>
+                <p>Respuestas correctas: ${correctCount}/${correctCount + incorrectCount}</p>
+                <p>Porcentaje de aciertos: ${percentage}%</p>
+                <p>Mejor racha: ${maxStreak}</p>
                 <button class="btn" onclick="showMenu()">Volver al Menú</button>
             `;
         }
 
-        // Permitir enviar con Enter
-        document.getElementById('answer').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                checkAnswer();
-            }
+        // Eventos del DOM
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSelects();
+            
+            document.getElementById('answer').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkAnswer();
+                }
+            });
+            
+            document.getElementById('groupSelect').addEventListener('change', function() {
+                if (currentAnswer && currentAnswer.type === 'practice') {
+                    checkAnswer();
+                }
+            });
         });
     </script>
 </body>
